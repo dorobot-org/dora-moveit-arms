@@ -16,7 +16,8 @@ arm and dora-mujoco.
 
 "L2" is level 2 of dora-moveit's conformance check (simulation adapter, the core's backbone, the core's L2 app), run
 with the contract defaults. Each package's `dora_moveit_package.yaml` records what was run in its `verified` entry,
-and its `README.md` has the numbers. The files written for this repository are MIT-licensed (`LICENSE`); each package's
+and its `README.md` has the numbers. The files written for this repository are licensed under the Apache License 2.0 (`LICENSE`, `NOTICE`); the
+example apps adapted from dora-moveit keep its MIT notice (`LICENSES/dora-moveit-MIT.txt`), and each package's
 `NOTICE.md` and `LICENSES/` cover the files taken from elsewhere.
 
 ## Set up
