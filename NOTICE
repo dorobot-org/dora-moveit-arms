@@ -4,8 +4,9 @@ Copyright 2026 dorobot-org contributors
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Several example apps under */apps/ are adapted from the examples of dora-moveit
-(https://github.com/dora-rs/dora-moveit), which declares the MIT License in its
-package metadata; its notice is kept in LICENSES/dora-moveit-MIT.txt.
+(https://github.com/dora-rs/dora-moveit). They were adapted from versions released
+under the MIT License (dora-moveit is under the Apache License 2.0 since commit
+b5c59d0), so the MIT notice is kept in LICENSES/dora-moveit-MIT.txt.
 
 Each package directory has its own NOTICE.md and LICENSES/ for the files taken
 from third parties (meshes, models, robot descriptions). Those files keep their
