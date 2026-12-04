@@ -10,9 +10,9 @@ requires:
   arm_controller_contract: ">=1.0,<2"
 verified:
   - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 4490768}
-    package_commit: pending
+    package_commit: e7d31b3
     date: 2026-12-04
-    levels: "pending"
+    levels: "L2 PASS on so101 (L1 PASS on so101_fake, six L2 checks PASS, largest reach error 0.0000 rad); regression flows so101_sim and so101_fake (5 ok steps each) PASS; simulation only"
     report: README.md#results
 provides:
   arms: {so101: arms/so101.arm.yaml}
