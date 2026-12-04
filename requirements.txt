@@ -1,0 +1,8 @@
+dora-rs-cli==1.1.0
+dora-rs==1.1.0
+mujoco
+numpy
+pyarrow
+pyyaml
+pytest
+robot_descriptions

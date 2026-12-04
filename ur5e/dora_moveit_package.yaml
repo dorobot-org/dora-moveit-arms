@@ -1,0 +1,48 @@
+# Arm package for the Universal Robots UR5e (with a Robotiq 2F-85 gripper in the model) in MuJoCo simulation
+# (dora-moveit docs/INTEGRATION.md, package manifest 1.1). The dataflows are not hand-written: dora-moveit's renderer
+# (tools/render/render.py) builds them from provides.adapters / apps / flows below, with the core's backbone behind
+# the safety gate. README.md has the commands.
+manifest_version: "1.1"
+package: dora-moveit-arms-ur5e
+requires:
+  arm_description: ">=1.0,<2"
+  port_types: ">=2.0,<3"
+  arm_controller_contract: ">=1.0,<2"
+verified:
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 4490768}
+    package_commit: pending
+    date: 2026-12-04
+    levels: "pending"
+    report: README.md#results
+provides:
+  arms: {ur5e: arms/ur5e.arm.yaml}
+  adapters:
+    ur5e_fake:                      # the core's reference stand-in: an ideal arm, no physics (L1 runs on it)
+      arm: ur5e
+      kind: fake
+      mode: setpoint
+      module: dora_moveit.controller.reference_setpoint
+      inputs: {tick: dora/timer/millis/20}
+    ur5e_sim:                       # dora-mujoco in contract mode on sim/ur5e.xml (MUJOCO_HEADLESS=1 in the shell for no viewer)
+      arm: ur5e
+      kind: sim
+      mode: setpoint
+      module: dora_mujoco.main
+      model: sim/ur5e.xml
+      # DISABLE_BASE_SPRING: the model's first joint is the free ball, not an arm joint; without this dora-mujoco
+      # adds a base spring to it (made for mobile bases) that is of no use here
+      env: {MODEL_NAME: "@MODEL@", SIM_INITIAL_POSE: safe, DISABLE_BASE_SPRING: "1"}
+      inputs: {tick: dora/timer/millis/10}
+  apps:
+    print_state: {path: apps/print_state.py}       # prints the first arm_joint_state
+    named_poses:                                   # every named pose of the description, then home
+      path: apps/named_poses.py
+      uses: [move_group]
+      vars:
+        APP_ARRIVAL_TOLERANCE: {default: ""}    # "" = the contract default (0.02 rad)
+    moveit_example: {path: apps/moveit_example.py, uses: [move_group]}   # six checked moves, one a Cartesian path
+  fragments: {}
+  flows:
+    ur5e_fake: {adapter: ur5e_fake, app: named_poses}
+    ur5e_sim:  {adapter: ur5e_sim, app: named_poses}
+    ur5e_moveit_example: {adapter: ur5e_sim, app: moveit_example, planner: ompl}

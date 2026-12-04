@@ -1,0 +1,65 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DORA_MOVEIT_ROOT: ${{ github.workspace }}/dora-moveit
+  MUJOCO_HEADLESS: "1"
+  ARMS_TIME_SCALE: "3"   # the tests' time limits are 2x the duration on a fast desktop
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: arms
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: arms
+      - uses: actions/checkout@v4
+        with:
+          repository: dora-rs/dora-moveit
+          ref: 44907687b29a2b2c3a2a2b399ecacf7c41250a15
+          path: dora-moveit
+      - uses: astral-sh/setup-uv@v5
+      - name: Create the virtual environment
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python \
+            -e "$DORA_MOVEIT_ROOT/dora_moveit" -e "$DORA_MOVEIT_ROOT/dora-mujoco" -r requirements.txt
+      - name: Tests without dataflows
+        run: .venv/bin/pytest -q
+
+  l2:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [gen72, lebai_lm3, so101, ur5e]
+    defaults:
+      run:
+        working-directory: arms
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: arms
+      - uses: actions/checkout@v4
+        with:
+          repository: dora-rs/dora-moveit
+          ref: 44907687b29a2b2c3a2a2b399ecacf7c41250a15
+          path: dora-moveit
+      - uses: astral-sh/setup-uv@v5
+      - name: Create the virtual environment
+        run: |
+          uv venv --python 3.11 .venv
+          uv pip install --python .venv/bin/python \
+            -e "$DORA_MOVEIT_ROOT/dora_moveit" -e "$DORA_MOVEIT_ROOT/dora-mujoco" -r requirements.txt
+      - name: Dataflow tests of ${{ matrix.package }}
+        run: .venv/bin/pytest -m dora -k ${{ matrix.package }} -q

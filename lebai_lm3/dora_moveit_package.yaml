@@ -1,0 +1,50 @@
+# Arm package for the Lebai LM3 in MuJoCo simulation (dora-moveit docs/INTEGRATION.md, package manifest 1.1). The
+# dataflows are not hand-written: dora-moveit's renderer (tools/render/render.py) builds them from provides.adapters
+# / apps / flows below, with the core's backbone behind the safety gate. README.md has the commands.
+manifest_version: "1.1"
+package: dora-moveit-arms-lebai-lm3
+requires:
+  arm_description: ">=1.0,<2"
+  port_types: ">=2.0,<3"
+  arm_controller_contract: ">=1.0,<2"
+verified:
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 4490768}
+    package_commit: pending
+    date: 2026-12-04
+    levels: "pending"
+    report: README.md#results
+provides:
+  arms: {lm3: arms/lm3.arm.yaml}
+  adapters:
+    lm3_fake:                       # the core's reference stand-in: an ideal arm, no physics (L1 runs on it)
+      arm: lm3
+      kind: fake
+      mode: setpoint
+      module: dora_moveit.controller.reference_setpoint
+      inputs: {tick: dora/timer/millis/20}
+    lm3_sim:                        # dora-mujoco in contract mode on sim/lm3.xml (MUJOCO_HEADLESS=1 in the shell for no viewer)
+      arm: lm3
+      kind: sim
+      mode: setpoint
+      module: dora_mujoco.main
+      model: sim/lm3.xml
+      env: {MODEL_NAME: "@MODEL@", SIM_INITIAL_POSE: safe, ARM_JOINT_MAP: "@PKG@/sim/lm3.sim_joints.yaml"}
+      inputs: {tick: dora/timer/millis/10}
+  apps:
+    print_state: {path: apps/print_state.py}       # prints the first arm_joint_state
+    named_poses:                                   # every named pose of the description, then home
+      path: apps/named_poses.py
+      uses: [move_group]
+      vars:
+        APP_ARRIVAL_TOLERANCE: {default: ""}    # "" = the contract default (0.02 rad)
+    inspection:                                    # three IK viewpoints, then home; no camera unless CAPTURE_CAMERA_INDEX is set
+      path: apps/inspection.py
+      uses: [move_group]
+      vars:
+        CAPTURE_CAMERA_INDEX: {default: ""}
+        CAPTURE_OUTPUT_DIR: {default: ""}
+  fragments: {}
+  flows:
+    lm3_fake: {adapter: lm3_fake, app: named_poses}
+    lm3_sim:  {adapter: lm3_sim, app: named_poses}
+    lebai_lm3_inspection: {adapter: lm3_sim, app: inspection, planner: ompl}

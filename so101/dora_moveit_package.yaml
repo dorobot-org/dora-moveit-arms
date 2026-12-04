@@ -1,0 +1,46 @@
+# Arm package for the SO-101 (TheRobotStudio SO-ARM100 project) in MuJoCo simulation
+# (dora-moveit docs/INTEGRATION.md, package manifest 1.1). The dataflows are not hand-written: dora-moveit's renderer
+# (tools/render/render.py) builds them from provides.adapters / apps / flows below, with the core's backbone behind
+# the safety gate. README.md has the commands.
+manifest_version: "1.1"
+package: dora-moveit-arms-so101
+requires:
+  arm_description: ">=1.0,<2"
+  port_types: ">=2.0,<3"
+  arm_controller_contract: ">=1.0,<2"
+verified:
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 4490768}
+    package_commit: pending
+    date: 2026-12-04
+    levels: "pending"
+    report: README.md#results
+provides:
+  arms: {so101: arms/so101.arm.yaml}
+  adapters:
+    so101_fake:                     # the core's reference stand-in: an ideal arm, no physics (L1 runs on it)
+      arm: so101
+      kind: fake
+      mode: setpoint
+      module: dora_moveit.controller.reference_setpoint
+      inputs: {tick: dora/timer/millis/20}
+    so101_sim:                      # dora-mujoco in contract mode on sim/so101.xml (MUJOCO_HEADLESS=1 in the shell for no viewer)
+      arm: so101
+      kind: sim
+      mode: setpoint
+      module: dora_mujoco.main
+      model: sim/so101.xml
+      # DISABLE_BASE_SPRING: the model's first joint is the free cube, not an arm joint; without this dora-mujoco
+      # adds a base spring to it (made for mobile bases) that is of no use here
+      env: {MODEL_NAME: "@MODEL@", SIM_INITIAL_POSE: safe, DISABLE_BASE_SPRING: "1"}
+      inputs: {tick: dora/timer/millis/10}
+  apps:
+    print_state: {path: apps/print_state.py}       # prints the first arm_joint_state
+    named_poses:                                   # every named pose of the description, then home
+      path: apps/named_poses.py
+      uses: [move_group]
+      vars:
+        APP_ARRIVAL_TOLERANCE: {default: ""}    # "" = the contract default (0.02 rad)
+  fragments: {}
+  flows:
+    so101_fake: {adapter: so101_fake, app: named_poses}
+    so101_sim:  {adapter: so101_sim, app: named_poses}
