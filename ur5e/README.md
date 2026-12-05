@@ -23,8 +23,8 @@ goal, a Cartesian path of 10 cm down and 10 cm sideways, `home` with a box in th
 move prints `[moveit_example] step <n> <label>: ok`, or `FAILED (<reason>)` and exits with status 1. For the Cartesian
 path, once `execute()` has returned True the app compares the measured joints with the last point of the trajectory and
 prints `[moveit_example] cartesian: succeeded, fraction <f>, arrival error <e> rad`; an error above the contract's
-arrival tolerance (0.02 rad) is a failure. The collision checking of the `ompl` planner is off in the dora-moveit
-version this package is tested with, so the box in the scene is not avoided by the plan. The last line is
+arrival tolerance (0.02 rad) is a failure. The box of step 5 (`BOX_POSITION`, `BOX_SIZE`) is clear of the poses the arm is in
+before and after that step; `tests/test_ur5e_scene.py` checks that with the collision model of the arm description. The last line is
 `Back at home. Example complete!`, and the app then exits.
 
 ## Generate and run
@@ -105,11 +105,11 @@ Regression (`pytest -m dora tests/test_regress_ur5e.py`; the tests judge the app
 | `ur5e_moveit_example` | `moveit_example`: six moves, the Cartesian path among them | exit 0, 6 `ok` steps, `[moveit_example] cartesian: succeeded, fraction 1.00, arrival error 0.0040 rad`, `Example complete!` |
 
 Conformance, `run.py check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `ur5e_fake` (the expiry step moves 1.256 rad,
+named in the repository README's "Core version" section: L1 PASS on `ur5e_fake` (the expiry step moves 1.257 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, zero, up, the offset pose reached; largest error 0.0046 rad (limit 0.02)
+- `L2.reach`: home, safe, zero, up, the offset pose reached; largest error 0.0047 rad (limit 0.02)
 - `L2.stop`: stop during the motion confirmed in 0.04 s, then moved 0.0000 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True

@@ -22,6 +22,12 @@ import numpy as np
 SETTLE_S = 0.5  # keep reading arm_joint_state this long after a move before judging the arrival
 
 
+# the box added in step 5; tests/test_ur5e_scene.py checks that the poses before and after it are clear of it
+BOX_POSITION = [0.5, 0.0, 0.5]  # centre, m
+BOX_SIZE = [0.1, 0.1, 0.5]  # full edge lengths, m
+JOINT_GOAL = [1.57, -1.2, 1.0, -1.37, -1.57, 0.0]  # step 2
+
+
 def fail(step, label, why):
     print(f"[moveit_example] step {step} {label}: FAILED ({why})", flush=True)
     sys.exit(1)
@@ -55,13 +61,7 @@ def main():
 
         # 2. Move to a joint-space goal
         print("\n--- 2. Joint-space goal ---", flush=True)
-        joint_goal = group.get_current_joint_values()
-        joint_goal[0] = 1.57     # rotate base 90 degrees
-        joint_goal[1] = -1.2     # shoulder lift
-        joint_goal[2] = 1.0      # elbow bend
-        joint_goal[3] = -1.37    # wrist 1
-        joint_goal[4] = -1.57    # wrist 2
-        joint_goal[5] = 0.0      # wrist 3
+        joint_goal = list(JOINT_GOAL)  # base 90 degrees, shoulder lift, elbow bend, wrists
         moved = group.go(joint_goal, wait=True)
         group.stop()
         if group.is_stopped:
@@ -117,8 +117,8 @@ def main():
 
         # 5. Add a collision object, then plan with it in the scene
         print("\n--- 5. Collision object ---", flush=True)
-        scene.add_box("obstacle_box", [0.3, 0.0, 0.5], [0.1, 0.1, 0.5])
-        print("Added obstacle_box at [0.3, 0, 0.5], size [0.1, 0.1, 0.5]", flush=True)
+        scene.add_box("obstacle_box", BOX_POSITION, BOX_SIZE)
+        print(f"Added obstacle_box at {BOX_POSITION}, size {BOX_SIZE}", flush=True)
         time.sleep(1)
         group.set_named_target("home")
         moved = group.go(wait=True)
