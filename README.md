@@ -73,11 +73,12 @@ uses 3.
 
 ## Core version
 
-The tests and the CI workflow use dora-moveit at commit `bd599e72c4329fb5c37a5f63e41ffef5b1bbf67c`.
+The tests and the CI workflow use dora-moveit at commit `e7ad6ca4a370c55192c707d18437e843bcfed548`.
 
 The fixes these packages need (the Cartesian-trajectory render fix, the MuJoCo hold after a stop, the capped targets
 of the L1 and L2 checks, the velocity-aware step of the expiry check, and the `ompl` planner's collision checking with
-the geometry of the arm description) are merged in
+the geometry of the arm description; the core's `collision_check_op` now uses the arm description too, and the core
+keeps only the reference arm) are merged in
 [dora-rs/dora-moveit](https://github.com/dora-rs/dora-moveit), and CI checks out that commit. To run the tests locally,
 check out the same commit and point `DORA_MOVEIT_ROOT` at it.
 
