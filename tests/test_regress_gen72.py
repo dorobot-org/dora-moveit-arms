@@ -1,4 +1,6 @@
 """Dataflow regression for the gen72 package: generated flows run end to end, judged on the app's own output."""
+import re
+
 import pytest
 
 from helpers import REPO
@@ -73,6 +75,10 @@ def test_avoidance(tmp_path):
     assert run.failed("avoidance") == [], run.app_log
     # three motion calls: home, the joint goal (box in the planning scene), home again
     assert run.ok_steps("avoidance") == 3, run.app_log
+    # the detour is proved: the path the arm followed keeps a positive distance from the box
+    match = re.search(r"min clearance to obstacle_box: (-?[0-9.]+) m", run.app_log)
+    assert match, run.app_log
+    assert float(match.group(1)) > 0.0, run.app_log
     assert "Avoidance demo complete." in run.app_log, run.log
     assert "Traceback" not in run.log
 

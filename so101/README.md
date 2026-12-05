@@ -100,12 +100,16 @@ differences the test sees are 1.5e-16 m (link positions), 1.0e-15 (rotation matr
 The `wrist_roll` pitch of 0.0487 rad (2.8 degrees) comes from the `gripper` body's
 `quat="0.0172091 -0.0172091 0.706897 0.706897"` of the upstream model; it is kept as it is.
 
-Nothing else was changed: the joint limits, `velocity`, `effort`, `acceleration`, the mount, the collision spheres
-(sizes and links) and the named poses are as before. Joint values mean the same in both: zero is the model's zero.
+Nothing else was changed: the joint limits, `velocity`, `effort`, `acceleration`, the mount and the named poses are as
+before (the collision spheres: see below). Joint values mean the same in both: zero is the model's zero.
 
-The collision spheres are placeholders: they sit at the link origins, which moved when the link geometry was replaced
-by the upstream model's, so they no longer match the arm's shape. This does no harm while the planner's collision
-checking is off (see Known limitations in the repository README), but they need redoing before it is turned on.
+The collision sphere radii were reduced (base 0.05 to 0.025, link1 0.045 to 0.0225, link2 0.04 to 0.02, link3
+0.035 to 0.0175, link4 0.03 to 0.015 m; the links and their order are unchanged), because the original ones were
+far wider than this small arm: with the `ompl` planner's collision checking on, its own named poses collided
+(base against link2) and only about 5 % of random poses were free. The links are about 4 cm wide (servo size), so the
+new radius plus the description's `collision_margin` of 0.01 m covers a link's half-width. The spheres sit at the
+link origins, so they are still a coarse model of the arm's shape. `tests/test_collision_model.py` checks that
+every named pose is free of collisions and that more than 20 % of random poses are.
 
 The TCP: the test compares the `pinch` site's position only. The site carries its own rotation (its local z is the
 jaw's approach axis); the description's tool is a translation only and has no orientation, so the site's orientation

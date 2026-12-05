@@ -24,9 +24,9 @@ move prints `[moveit_example] step <n> <label>: ok`, or `FAILED (<reason>)` and 
 path, once `execute()` has returned True the app compares the measured joints with the last point of the trajectory and
 prints `[moveit_example] cartesian: succeeded, fraction <f>, arrival error <e> rad`; an error above the contract's
 arrival tolerance (0.02 rad) is a failure. The app accepts a path that is more than half planned (as the example it
-comes from does); the regression requires the whole path. The collision checking of the `ompl` planner is off in
-the dora-moveit version this package is tested with, so the box in the scene is not avoided by the plan. The last line
-is `Back at home. Example complete!`, and the app then exits.
+comes from does); the regression requires the whole path. The box of step 5 (`BOX_POSITION`, `BOX_SIZE`) is clear
+of `home` and of the joint goal of step 2; `tests/test_avoidance_scene.py` checks that with the collision model of
+the arm description. The last line is `Back at home. Example complete!`, and the app then exits.
 
 `apps/grasping.py` is the seven-motion pick and place: `home`, above the object, down to the object, (the gripper
 closes: simulated, no motion), up, across to above the target, down to the target, `home`. Each of the seven motions
@@ -35,9 +35,13 @@ status 1; the last line is `Grasping sequence complete.`.
 
 `apps/avoidance.py` adds a box to the planning scene, makes three motions (`home`, a joint-space goal, `home`) and
 removes the box; each motion prints `[avoidance] step <n> <label>: ok` (or `FAILED (<reason>)` and exit status 1), and
-the last line is `Avoidance demo complete.`. The planner's collision checking is off in the dora-moveit core at
-present (in the `ompl` planner's collision-checking module), so this example checks scene updates, motion
-and the stop probe; it does not check obstacle avoidance, and the plan does not route around the box.
+the last line is `Avoidance demo complete.`. The box (`OBSTACLE_POSITION`, `OBSTACLE_SIZE`) is clear of `home` and of the
+goal (`JOINT_GOAL`), but the straight joint-space line between them goes through it, so the `ompl` planner has to
+detour; `tests/test_avoidance_scene.py` checks all three facts with the collision model of the arm description. After
+motion 2 the app takes the joint states the arm reported during the motion and prints
+`[avoidance] min clearance to obstacle_box: <d> m`, the smallest distance from any collision sphere (its radius
+counted, the margin not) to the box over those states; `d <= 0` is a failure, and the regression requires `d > 0`.
+The distance is taken at the reported states (about every 20 ms), not between them.
 
 With the app variable `APP_PROBE=1` (default `0`; render with `--set APP_PROBE=1`) the second motion is replaced by a
 stop / estop / release probe of the arm controller contract: 0.5 s into the motion `stop()`, then `estop()`, a `go()`

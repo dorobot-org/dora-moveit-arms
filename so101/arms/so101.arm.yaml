@@ -123,23 +123,23 @@ chains:
     - link: base
       shape: sphere
       size:
-      - 0.05
+      - 0.025
     - link: link1
       shape: sphere
       size:
-      - 0.045
+      - 0.0225
     - link: link2
       shape: sphere
       size:
-      - 0.04
+      - 0.02
     - link: link3
       shape: sphere
       size:
-      - 0.035
+      - 0.0175
     - link: link4
       shape: sphere
       size:
-      - 0.03
+      - 0.015
     tool:
       xyz:
       - 0.006

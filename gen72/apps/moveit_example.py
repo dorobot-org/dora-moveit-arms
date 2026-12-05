@@ -19,6 +19,12 @@ import time
 
 import numpy as np
 
+# the box added in step 5; tests/test_avoidance_scene.py checks that the goals before and after it are clear of it
+BOX_POSITION = [-0.2, -0.15, 0.5]  # centre, m
+BOX_SIZE = [0.1, 0.1, 0.5]  # full edge lengths, m
+
+JOINT_GOAL = [1.57, -0.785, 0.0, -1.57, 0.0, 0.785, 0.0]  # step 2
+
 SETTLE_S = 0.5  # keep reading arm_joint_state this long after a move before judging the arrival
 
 
@@ -55,14 +61,7 @@ def main():
 
         # 2. Move to a joint-space goal
         print("\n--- 2. Joint-space goal ---", flush=True)
-        joint_goal = group.get_current_joint_values()
-        joint_goal[0] = 1.57    # rotate base 90 degrees
-        joint_goal[1] = -0.785  # tilt shoulder
-        joint_goal[2] = 0.0
-        joint_goal[3] = -1.57   # bend elbow
-        joint_goal[4] = 0.0
-        joint_goal[5] = 0.785   # tilt wrist
-        joint_goal[6] = 0.0
+        joint_goal = list(JOINT_GOAL)  # base 90 degrees, shoulder tilt, elbow bend, wrist tilt
         moved = group.go(joint_goal, wait=True)
         group.stop()
         if group.is_stopped:
@@ -118,8 +117,8 @@ def main():
 
         # 5. Add a collision object, then plan with it in the scene
         print("\n--- 5. Collision object ---", flush=True)
-        scene.add_box("obstacle_box", [0.0, 0.0, 0.5], [0.1, 0.1, 0.5])
-        print("Added obstacle_box at [0, 0, 0.5], size [0.1, 0.1, 0.5]", flush=True)
+        scene.add_box("obstacle_box", BOX_POSITION, BOX_SIZE)
+        print(f"Added obstacle_box at {BOX_POSITION}, size {BOX_SIZE}", flush=True)
         time.sleep(1)
         group.set_named_target("home")
         moved = group.go(wait=True)
