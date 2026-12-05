@@ -107,8 +107,8 @@ The collision sphere radii were reduced (base 0.05 to 0.025, link1 0.045 to 0.02
 0.035 to 0.0175, link4 0.03 to 0.015 m; the links and their order are unchanged), because the original ones were
 far wider than this small arm: with the `ompl` planner's collision checking on, its own named poses collided
 (base against link2) and only about 5 % of random poses were free. The links are about 4 cm wide (servo size), so the
-new radius plus the description's `collision_margin` of 0.01 m covers a link's half-width. The spheres sit at the
-link origins, so they are still a coarse model of the arm's shape. `tests/test_collision_model.py` checks that
+new radius plus the description's `collision_margin` of 0.01 m covers a link's half-width. The spheres form strings along the
+links (out to the tool point), so they are still a coarse model of the arm's shape. `tests/test_collision_model.py` checks that
 every named pose is free of collisions and that more than 20 % of random poses are.
 
 The TCP: the test compares the `pinch` site's position only. The site carries its own rotation (its local z is the

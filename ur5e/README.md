@@ -24,8 +24,7 @@ move prints `[moveit_example] step <n> <label>: ok`, or `FAILED (<reason>)` and 
 path, once `execute()` has returned True the app compares the measured joints with the last point of the trajectory and
 prints `[moveit_example] cartesian: succeeded, fraction <f>, arrival error <e> rad`; an error above the contract's
 arrival tolerance (0.02 rad) is a failure. The box of step 5 (`BOX_POSITION`, `BOX_SIZE`) is clear of the poses the arm is in
-before and
-after that step; `tests/test_ur5e_scene.py` checks that with the collision model of the arm description. The last line is
+before and after that step; `tests/test_ur5e_scene.py` checks that with the collision model of the arm description. The last line is
 `Back at home. Example complete!`, and the app then exits.
 
 ## Generate and run
