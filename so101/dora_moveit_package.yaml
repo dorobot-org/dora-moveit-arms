@@ -14,6 +14,11 @@ verified:
     date: 2026-12-04
     levels: "L2 PASS on so101 (L1 PASS on so101_fake, six L2 checks PASS, largest reach error 0.0000 rad); regression flows so101_sim and so101_fake (5 ok steps each) PASS; simulation only"
     report: README.md#results
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: bd599e7}
+    package_commit: cc16380
+    date: 2026-12-04
+    levels: "L2 PASS on so101 (L1 PASS on so101_fake, six L2 checks PASS, largest reach error 0.0000 rad); regression flows so101_sim and so101_fake (5 ok steps each) PASS; simulation only"
+    report: README.md#results
 provides:
   arms: {so101: arms/so101.arm.yaml}
   adapters:

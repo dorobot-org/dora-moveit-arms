@@ -145,7 +145,7 @@ then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
 - `L2.reach`: home, safe, zero, up, the offset pose reached; largest error 0.0000 rad (limit 0.02)
-- `L2.stop`: stop during the motion confirmed in 0.03 s, then moved 0.0000 rad
+- `L2.stop`: stop during the motion confirmed in 0.03 s, then moved 0.0001 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True
 - `L2.shutdown`: the dataflow exited on SIGINT, exit 0, no traceback

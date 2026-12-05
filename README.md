@@ -73,10 +73,11 @@ uses 3.
 
 ## Core version
 
-The tests and the CI workflow use dora-moveit at commit `44907687b29a2b2c3a2a2b399ecacf7c41250a15`.
+The tests and the CI workflow use dora-moveit at commit `bd599e72c4329fb5c37a5f63e41ffef5b1bbf67c`.
 
 The fixes these packages need (the Cartesian-trajectory render fix, the MuJoCo hold after a stop, the capped targets
-of the L1 and L2 checks, and the velocity-aware step of the expiry check) are merged in
+of the L1 and L2 checks, the velocity-aware step of the expiry check, and the `ompl` planner's collision checking with
+the geometry of the arm description) are merged in
 [dora-rs/dora-moveit](https://github.com/dora-rs/dora-moveit), and CI checks out that commit. To run the tests locally,
 check out the same commit and point `DORA_MOVEIT_ROOT` at it.
 
@@ -93,6 +94,8 @@ tested.
 Shutting down a run with the MuJoCo viewer open can end in a segmentation fault of the simulator process. It was
 seen in every viewer run tried and in none of the headless runs (`MUJOCO_HEADLESS=1`, as in the tests and CI).
 
-The collision checking of dora-moveit's `ompl` planner is off in the version pinned above. Examples that put a box in the
-planning scene check scene updates and motion, not obstacle avoidance; the plan does not route around the box. See
-[`gen72/README.md`](gen72/README.md) (the avoidance example).
+The `ompl` planner checks collisions with the collision spheres of the arm description: against itself and against
+the planning scene. It does not know the gripper or tool geometry beyond what the description gives (the GEN72 and
+LM3 descriptions have no tool spheres), and it checks each straight joint-space segment of the plan at poses about
+0.05 rad apart (joint-space distance), so a thin object can still fall between two checked poses. The GEN72
+avoidance example checks that the executed path stays clear of its box; see [`gen72/README.md`](gen72/README.md).
