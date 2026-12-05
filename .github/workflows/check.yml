@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: dora-rs/dora-moveit
-          ref: bd599e72c4329fb5c37a5f63e41ffef5b1bbf67c
+          ref: e7ad6ca4a370c55192c707d18437e843bcfed548
           path: dora-moveit
       - uses: astral-sh/setup-uv@v5
       - name: Create the virtual environment
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: dora-rs/dora-moveit
-          ref: bd599e72c4329fb5c37a5f63e41ffef5b1bbf67c
+          ref: e7ad6ca4a370c55192c707d18437e843bcfed548
           path: dora-moveit
       - uses: astral-sh/setup-uv@v5
       - name: Create the virtual environment
