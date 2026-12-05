@@ -6,11 +6,10 @@ test must also check the app's own lines (``ok_steps``, ``failed``) and its comp
 import json
 import re
 import subprocess
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from helpers import CORE, clean_env, dora_exe, scaled
+from helpers import clean_env, dora_exe, render_exe, scaled
 
 
 @dataclass
@@ -42,7 +41,7 @@ def read_node_log(path: Path) -> str:
 
 
 def render(package: Path, flow: str, workspace: Path, set: dict[str, str] | None = None, env: dict[str, str] | None = None):
-    cmd = [sys.executable, str(CORE / "tools" / "render" / "render.py"), "--package", str(package),
+    cmd = [render_exe(), "--package", str(package),
            "--workspace", str(workspace), "--flow", flow]
     for key, value in (set or {}).items():
         cmd += ["--set", f"{key}={value}"]

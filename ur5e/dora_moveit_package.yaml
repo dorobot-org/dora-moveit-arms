@@ -1,6 +1,6 @@
 # Arm package for the Universal Robots UR5e (with a Robotiq 2F-85 gripper in the model) in MuJoCo simulation
 # (dora-moveit docs/INTEGRATION.md, package manifest 1.1). The dataflows are not hand-written: dora-moveit's renderer
-# (tools/render/render.py) builds them from provides.adapters / apps / flows below, with the core's backbone behind
+# (dora-moveit-render) builds them from provides.adapters / apps / flows below, with the core's backbone behind
 # the safety gate. README.md has the commands.
 manifest_version: "1.1"
 package: dora-moveit-arms-ur5e
@@ -23,6 +23,11 @@ verified:
     package_commit: a6b3226
     date: 2026-12-05
     levels: "L2 PASS on ur5e (L1 PASS on ur5e_fake, six L2 checks PASS, largest reach error 0.0046 rad); regression flows ur5e_sim and ur5e_fake (5 ok steps each) and ur5e_moveit_example (6 ok steps, Cartesian path fraction 1.00) PASS; ompl collision checking on; simulation only"
+    report: README.md#results
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 117192c}
+    package_commit: 05164eb
+    date: 2026-12-05
+    levels: "L2 PASS on ur5e (L1 PASS on ur5e_fake, six L2 checks PASS, largest reach error 0.0048 rad); regression flows ur5e_sim and ur5e_fake (5 ok steps each) and ur5e_moveit_example (6 ok steps, Cartesian path fraction 1.00) PASS; ompl collision checking on; simulation only"
     report: README.md#results
 provides:
   arms: {ur5e: arms/ur5e.arm.yaml}

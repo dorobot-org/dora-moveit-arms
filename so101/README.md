@@ -23,10 +23,10 @@ with status 1; the last line is `[named_poses] done: 5/5 within <tol> rad` (five
 
 ## Generate and run
 
-`$DORA_MOVEIT_ROOT` is a dora-moveit checkout; use dora-cli 1.1.0 and the Python environment of this repository.
+Use dora-cli 1.1.0 and the Python environment of this repository (`requirements.txt` installs the core's commands, `dora-moveit-render` and `dora-moveit-check`).
 
 ```bash
-python $DORA_MOVEIT_ROOT/tools/render/render.py --package so101 --workspace build/ws --flow so101_sim
+dora-moveit-render --package so101 --workspace build/ws --flow so101_sim
 cd build/ws/flows/so101_sim
 MUJOCO_HEADLESS=1 dora run so101_sim.gen.yml --stop-after 20s    # leave MUJOCO_HEADLESS out for the viewer
 ```
@@ -36,7 +36,7 @@ MUJOCO_HEADLESS=1 dora run so101_sim.gen.yml --stop-after 20s    # leave MUJOCO_
 ## Check
 
 ```bash
-python $DORA_MOVEIT_ROOT/tools/conformance/run.py check --package so101 --arm so101 --level 2 --workspace build/ws
+dora-moveit-check check --package so101 --arm so101 --level 2 --workspace build/ws
 ```
 
 The repository's tests run the renderer, L0, the model checks and the forward-kinematics comparison for this package
@@ -139,8 +139,8 @@ Regression (`pytest -m dora tests/test_regress_so101.py`; the tests judge the ap
 | `so101_sim` | `named_poses`: home, safe, zero, up, home | exit 0, 5 `ok` steps, `[named_poses] done: 5/5 within 0.02 rad` |
 | `so101_fake` | same | exit 0, 5 `ok` steps, `[named_poses] done: 5/5 within 0.02 rad` |
 
-Conformance, `run.py check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `so101_fake` (the expiry step moves 1.168 rad,
+Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
+named in the repository README's "Core version" section: L1 PASS on `so101_fake` (the expiry step moves 1.229 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request

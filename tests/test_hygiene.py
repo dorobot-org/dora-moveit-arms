@@ -1,7 +1,7 @@
 import re
 import subprocess
 
-from helpers import REPO, VENV_BIN, clean_env, packages
+from helpers import ENV_BIN, REPO, clean_env, packages
 
 # Built by concatenation so this file does not match its own patterns.
 PATH_RE = re.compile("/" + "home/|/" + "mnt/|/" + "Users/")
@@ -46,4 +46,4 @@ def test_clean_env_strips_ros_and_sets_headless(monkeypatch):
     env = clean_env()
     assert "PYTHONPATH" not in env and "AMENT_PREFIX_PATH" not in env
     assert env["MUJOCO_HEADLESS"] == "1"
-    assert env["PATH"].startswith(str(VENV_BIN))
+    assert env["PATH"].startswith(str(ENV_BIN))

@@ -1,17 +1,13 @@
 """Shared helpers for the arm package tests."""
 import math
 import os
+import shutil
+import sys
 from pathlib import Path
 
-import pytest
-
 REPO = Path(__file__).resolve().parent.parent
-VENV_BIN = REPO / ".venv" / "bin"
-
-_core = os.environ.get("DORA_MOVEIT_ROOT")
-if not _core:
-    pytest.exit("DORA_MOVEIT_ROOT is not set: point it at a dora-moveit core checkout", returncode=2)
-CORE = Path(_core)
+# The environment that runs pytest: its commands (dora-moveit-render, dora-moveit-check, dora) come first.
+ENV_BIN = Path(sys.executable).parent
 
 
 def packages() -> list[Path]:
@@ -25,15 +21,35 @@ def clean_env(**extra) -> dict[str, str]:
     env = dict(os.environ)
     env.pop("PYTHONPATH", None)
     env.pop("AMENT_PREFIX_PATH", None)
-    env["PATH"] = f"{VENV_BIN}{os.pathsep}{env.get('PATH', '')}"
-    env["DORA_MOVEIT_ROOT"] = str(CORE)
+    env["PATH"] = f"{ENV_BIN}{os.pathsep}{env.get('PATH', '')}"
     env["MUJOCO_HEADLESS"] = "1"
     env.update(extra)
     return env
 
 
+def tool(name: str) -> str:
+    """Path of the command ``name``: in the environment that runs pytest first, then on PATH; a clear error if missing."""
+    candidate = ENV_BIN / name
+    if candidate.is_file() and os.access(candidate, os.X_OK):
+        return str(candidate)
+    found = shutil.which(name)
+    if found:
+        return found
+    raise RuntimeError(
+        f"{name} not found in {ENV_BIN} or on PATH: install the requirements into the environment that runs "
+        "pytest (uv pip install -r requirements.txt)")
+
+
 def dora_exe() -> str:
-    return str(VENV_BIN / "dora")
+    return tool("dora")
+
+
+def render_exe() -> str:
+    return tool("dora-moveit-render")
+
+
+def check_exe() -> str:
+    return tool("dora-moveit-check")
 
 
 def package_arms() -> list[tuple[Path, str]]:

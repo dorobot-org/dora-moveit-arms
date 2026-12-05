@@ -22,17 +22,15 @@ example apps adapted from dora-moveit keep its MIT notice (`LICENSES/dora-moveit
 
 ## Set up
 
-You need [uv](https://docs.astral.sh/uv/), Python 3.11 and a dora-moveit checkout at the commit named under
-[Core version](#core-version).
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 (both dora-moveit packages require Python 3.11 or newer).
+`requirements.txt` installs dora-moveit and dora-mujoco from the dora-moveit repository at the commit named under
+[Core version](#core-version); no checkout of the core is needed.
 
 ```bash
 git clone https://github.com/dorobot-org/dora-moveit-arms.git
-git clone https://github.com/dora-rs/dora-moveit.git
-git -C dora-moveit checkout <the commit under Core version>
 cd dora-moveit-arms
-export DORA_MOVEIT_ROOT=$PWD/../dora-moveit
 uv venv --python 3.11 .venv
-uv pip install --python .venv/bin/python -e "$DORA_MOVEIT_ROOT/dora_moveit" -e "$DORA_MOVEIT_ROOT/dora-mujoco" -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements.txt
 export PATH="$PWD/.venv/bin:$PATH"     # the dora in the venv is dora-cli 1.1.0; an older dora on PATH does not work
 dora --version
 ```
@@ -46,7 +44,7 @@ Replace `<package>` and `<flow>` with a package directory and one of its flows (
 
 ```bash
 # generate the dataflow into a workspace
-python $DORA_MOVEIT_ROOT/tools/render/render.py --package <package> --workspace build/ws --flow <flow>
+dora-moveit-render --package <package> --workspace build/ws --flow <flow>
 
 # run it; leave MUJOCO_HEADLESS out to open the viewer
 cd build/ws/flows/<flow>
@@ -54,7 +52,7 @@ MUJOCO_HEADLESS=1 dora run <flow>.gen.yml --stop-after 30s
 cd -
 
 # conformance check, level 2
-python $DORA_MOVEIT_ROOT/tools/conformance/run.py check --package <package> --arm <arm> --level 2 --workspace build/ws
+dora-moveit-check check --package <package> --arm <arm> --level 2 --workspace build/ws
 ```
 
 `<arm>` is `lm3`, `ur5e`, `so101` or `gen72`. `build/` is not tracked.
@@ -73,14 +71,16 @@ uses 3.
 
 ## Core version
 
-The tests and the CI workflow use dora-moveit at commit `e7ad6ca4a370c55192c707d18437e843bcfed548`.
+`requirements.txt` installs dora-moveit and dora-mujoco from
+[dora-rs/dora-moveit](https://github.com/dora-rs/dora-moveit) at commit `117192c71b9d1580133bb253bd5e3ed0ee1aea1b`;
+the tests and the CI workflow use exactly that.
 
 The fixes these packages need (the Cartesian-trajectory render fix, the MuJoCo hold after a stop, the capped targets
 of the L1 and L2 checks, the velocity-aware step of the expiry check, and the `ompl` planner's collision checking with
-the geometry of the arm description; the core's `collision_check_op` now uses the arm description too, and the core
-keeps only the reference arm) are merged in
-[dora-rs/dora-moveit](https://github.com/dora-rs/dora-moveit), and CI checks out that commit. To run the tests locally,
-check out the same commit and point `DORA_MOVEIT_ROOT` at it.
+the geometry of the arm description; the core's `collision_check_op` uses the arm description too, and the core
+keeps only the reference arm) are merged in that repository. The core provides the commands used here,
+`dora-moveit-render` and `dora-moveit-check`. To move to a newer core, change the commit in both lines of
+`requirements.txt` and in the section above, and re-run the checks.
 
 ## When an arm gets a real driver
 

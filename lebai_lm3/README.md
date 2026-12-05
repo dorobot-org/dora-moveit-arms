@@ -25,10 +25,10 @@ or `result_captures`.
 
 ## Generate and run
 
-`$DORA_MOVEIT_ROOT` is a dora-moveit checkout; use dora-cli 1.1.0 and the Python environment of this repository.
+Use dora-cli 1.1.0 and the Python environment of this repository (`requirements.txt` installs the core's commands, `dora-moveit-render` and `dora-moveit-check`).
 
 ```bash
-python $DORA_MOVEIT_ROOT/tools/render/render.py --package lebai_lm3 --workspace build/ws --flow lm3_sim
+dora-moveit-render --package lebai_lm3 --workspace build/ws --flow lm3_sim
 cd build/ws/flows/lm3_sim
 MUJOCO_HEADLESS=1 dora run lm3_sim.gen.yml --stop-after 30s    # leave MUJOCO_HEADLESS out for the viewer
 ```
@@ -38,7 +38,7 @@ MUJOCO_HEADLESS=1 dora run lm3_sim.gen.yml --stop-after 30s    # leave MUJOCO_HE
 ## Check
 
 ```bash
-python $DORA_MOVEIT_ROOT/tools/conformance/run.py check --package lebai_lm3 --arm lm3 --level 2 --workspace build/ws
+dora-moveit-check check --package lebai_lm3 --arm lm3 --level 2 --workspace build/ws
 ```
 
 The repository's tests run the renderer, L0, the model checks and the forward-kinematics comparison for this package
@@ -76,8 +76,8 @@ Regression results (`pytest -m dora tests/test_regress_lebai_lm3.py`; the tests 
 | `lm3_sim` | `named_poses`: home, safe, home | exit 0, 3 `ok` steps, `[named_poses] done: 3/3 within 0.02 rad` |
 | `lm3_fake` | same | exit 0, 3 `ok` steps, `[named_poses] done: 3/3 within 0.02 rad` |
 
-Conformance, `run.py check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.192 rad,
+Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
+named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.256 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request

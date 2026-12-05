@@ -1,9 +1,10 @@
 """Dataflow regression for the lebai_lm3 package: generated flows run end to end, judged on the app's own output."""
 import subprocess
+import sys
 
 import pytest
 
-from helpers import REPO, VENV_BIN
+from helpers import REPO
 from regress import run_flow
 
 PKG = REPO / "lebai_lm3"
@@ -16,7 +17,7 @@ NAMED_POSES_S = 10  # measured 3.7 s on lm3_sim, 3.5 s on lm3_fake -> 7.4 s -> 1
 
 @pytest.mark.dora
 def test_inspection_default_vars_without_opencv(tmp_path):
-    cv2 = subprocess.run([str(VENV_BIN / "python"), "-c", "import cv2"], capture_output=True)
+    cv2 = subprocess.run([sys.executable, "-c", "import cv2"], capture_output=True)
     if cv2.returncode == 0:
         pytest.fail("OpenCV is installed in the venv: this check requires an environment without it "
                     "(the default vars must not open a camera)")
