@@ -26,11 +26,11 @@ def pytest_collection_modifyitems(config, items):
             [dora_exe(), "--version"], capture_output=True, text=True, env=clean_env(), timeout=30
         )
         text = out.stdout + out.stderr
-    except OSError as e:
+    except (OSError, RuntimeError) as e:
         text = f"cannot run: {e}"
     if not re.search(r"\bdora-cli 1\.1\.0\b", text):
         pytest.exit(
-            f"the dora on PATH is not 1.1.0 (got {text.strip()!r} from {dora_exe()}); "
-            "run inside the repo venv",
+            f"the dora found is not 1.1.0 (got {text.strip()!r}); "
+            "run inside the environment the requirements are installed in",
             returncode=3,
         )

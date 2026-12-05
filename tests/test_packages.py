@@ -5,7 +5,7 @@ import sys
 
 import pytest
 
-from helpers import CORE, arm_ids, clean_env, package_arms, packages
+from helpers import arm_ids, check_exe, clean_env, package_arms, packages
 from dora_moveit.description.package import load_package
 from dora_moveit.render.render import render_flow, request_from_preset
 
@@ -27,9 +27,8 @@ def test_every_flow_renders(pkg, flow, tmp_path):
 
 @pytest.mark.parametrize("pkg,arm", package_arms(), ids=arm_ids())
 def test_level0_passes(pkg, arm, tmp_path):
-    run = CORE / "tools" / "conformance" / "run.py"
     proc = subprocess.run(
-        [sys.executable, str(run), "check", "--package", str(pkg), "--arm", arm, "--level", "0",
+        [check_exe(), "check", "--package", str(pkg), "--arm", arm, "--level", "0",
          "--workspace", str(tmp_path)],
         env=clean_env(), capture_output=True, text=True, timeout=300)
     assert proc.returncode == 0, proc.stdout + proc.stderr

@@ -57,10 +57,10 @@ not move the arm.
 
 ## Generate and run
 
-`$DORA_MOVEIT_ROOT` is a dora-moveit checkout; use dora-cli 1.1.0 and the Python environment of this repository.
+Use dora-cli 1.1.0 and the Python environment of this repository (`requirements.txt` installs the core's commands, `dora-moveit-render` and `dora-moveit-check`).
 
 ```bash
-python $DORA_MOVEIT_ROOT/tools/render/render.py --package gen72 --workspace build/ws --flow gen72_sim
+dora-moveit-render --package gen72 --workspace build/ws --flow gen72_sim
 cd build/ws/flows/gen72_sim
 MUJOCO_HEADLESS=1 dora run gen72_sim.gen.yml --stop-after 20s    # leave MUJOCO_HEADLESS out for the viewer
 ```
@@ -70,7 +70,7 @@ MUJOCO_HEADLESS=1 dora run gen72_sim.gen.yml --stop-after 20s    # leave MUJOCO_
 ## Check
 
 ```bash
-python $DORA_MOVEIT_ROOT/tools/conformance/run.py check --package gen72 --arm gen72 --level 2 --workspace build/ws
+dora-moveit-check check --package gen72 --arm gen72 --level 2 --workspace build/ws
 ```
 
 The repository's tests run the renderer, L0, the model checks and the forward-kinematics comparison for this package
@@ -161,12 +161,12 @@ Regression (`pytest -m dora tests/test_regress_gen72.py`; the tests judge the ap
 | `gen72_avoidance` with `APP_PROBE=1` | same, with the stop / estop / release probe as motion 2 | exit 0, 3 `ok` steps, `[APP_PROBE] PASS` (stop True, final state `stopped`, `go_while_estopped` False, displacement 1.5e-7 rad, release True, `go_after_release` True) |
 | `gen72_custom_demo` | `custom_demo`: connects and exits | exit 0, no traceback |
 
-Conformance, `run.py check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `gen72_fake` (the expiry step moves 1.529 rad,
+Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
+named in the repository README's "Core version" section: L1 PASS on `gen72_fake` (the expiry step moves 1.571 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, zero, the offset pose reached; largest error 0.0010 rad (limit 0.02)
+- `L2.reach`: home, safe, zero, the offset pose reached; largest error 0.0011 rad (limit 0.02)
 - `L2.stop`: stop during the motion confirmed in 0.04 s, then moved 0.0001 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True

@@ -1,5 +1,5 @@
 # Arm package for the Lebai LM3 in MuJoCo simulation (dora-moveit docs/INTEGRATION.md, package manifest 1.1). The
-# dataflows are not hand-written: dora-moveit's renderer (tools/render/render.py) builds them from provides.adapters
+# dataflows are not hand-written: dora-moveit's renderer (dora-moveit-render) builds them from provides.adapters
 # / apps / flows below, with the core's backbone behind the safety gate. README.md has the commands.
 manifest_version: "1.1"
 package: dora-moveit-arms-lebai-lm3
@@ -20,6 +20,11 @@ verified:
     report: README.md#results
   - core: {repo: https://github.com/dora-rs/dora-moveit, commit: e7ad6ca}
     package_commit: a6b3226
+    date: 2026-12-05
+    levels: "L2 PASS on lm3 (L1 PASS on lm3_fake, six L2 checks PASS, largest reach error 0.0033 rad); regression flows lebai_lm3_inspection (4 ok steps), lm3_sim and lm3_fake (3 ok steps each) PASS; ompl collision checking on; simulation only"
+    report: README.md#results
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 117192c}
+    package_commit: 05164eb
     date: 2026-12-05
     levels: "L2 PASS on lm3 (L1 PASS on lm3_fake, six L2 checks PASS, largest reach error 0.0033 rad); regression flows lebai_lm3_inspection (4 ok steps), lm3_sim and lm3_fake (3 ok steps each) PASS; ompl collision checking on; simulation only"
     report: README.md#results

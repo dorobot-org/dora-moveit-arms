@@ -1,17 +1,15 @@
 """Level 2 of the conformance check (simulation adapter, core backbone, the core's L2 app) for every package."""
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
 
-from helpers import CORE, arm_ids, clean_env, package_arms, scaled
+from helpers import arm_ids, check_exe, clean_env, package_arms, scaled
 
 
 def run_l2(pkg: Path, arm: str, tmp_path) -> subprocess.CompletedProcess:
-    run = CORE / "tools" / "conformance" / "run.py"
     return subprocess.run(
-        [sys.executable, str(run), "check", "--package", str(pkg), "--arm", arm, "--level", "2",
+        [check_exe(), "check", "--package", str(pkg), "--arm", arm, "--level", "2",
          "--workspace", str(tmp_path)],
         env=clean_env(), capture_output=True, text=True,
         timeout=scaled(110))  # times ARMS_TIME_SCALE; 2x the slowest L1 + L2 run, rounded up to 10 s
