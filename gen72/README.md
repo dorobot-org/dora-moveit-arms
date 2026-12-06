@@ -135,6 +135,11 @@ core tree was not run with the old description). The printed results are the sam
 largest difference between the two descriptions' forward kinematics at the tip, over the zero pose and the example's
 joint goal and the grasping targets, is 2.7e-7 m. No measurable difference.
 
+Since dora-moveit `20c51e6` the example gives the pose goal (`[0.15, 0.1, 0.6]`) and the path's two waypoints as
+positions only: the core's IK matches an orientation when one is given, and the GEN72 cannot reach the zero
+orientation from these joints (the pose goal failed with `ik_limits`, the path with too many IK failures). The tool
+keeps its current orientation; the results are unchanged (see Results).
+
 ## Starting pose
 
 `SIM_INITIAL_POSE` is `safe`.
@@ -155,14 +160,14 @@ Regression (`pytest -m dora tests/test_regress_gen72.py`; the tests judge the ap
 |---|---|---|
 | `gen72_sim` | `named_poses`: home, safe, zero, home | exit 0, 4 `ok` steps, `[named_poses] done: 4/4 within 0.02 rad` |
 | `gen72_fake` | same | exit 0, 4 `ok` steps, `[named_poses] done: 4/4 within 0.02 rad` |
-| `gen72_moveit_example` | `moveit_example`: six moves, the Cartesian path among them | exit 0, 6 `ok` steps, `[moveit_example] cartesian: succeeded, fraction 1.00, arrival error 0.0001 rad`, `Example complete!` |
+| `gen72_moveit_example` | `moveit_example`: six moves, the Cartesian path among them | exit 0, 6 `ok` steps, `[moveit_example] cartesian: succeeded, fraction 1.00, arrival error 0.0000 rad`, `Example complete!` |
 | `gen72_grasping` | `grasping`: seven motions | exit 0, 7 `ok` steps, `Grasping sequence complete.` |
 | `gen72_avoidance` | `avoidance`: three motions, box in the scene | exit 0, 3 `ok` steps, `Avoidance demo complete.` |
-| `gen72_avoidance` with `APP_PROBE=1` | same, with the stop / estop / release probe as motion 2 | exit 0, 3 `ok` steps, `[APP_PROBE] PASS` (stop True, final state `stopped`, `go_while_estopped` False, displacement 1.5e-7 rad, release True, `go_after_release` True) |
+| `gen72_avoidance` with `APP_PROBE=1` | same, with the stop / estop / release probe as motion 2 | exit 0, 3 `ok` steps, `[APP_PROBE] PASS` (stop True, final state `stopped`, `go_while_estopped` False, displacement 8.3e-6 rad, release True, `go_after_release` True) |
 | `gen72_custom_demo` | `custom_demo`: connects and exits | exit 0, no traceback |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `gen72_fake` (the expiry step moves 1.571 rad,
+named in the repository README's "Core version" section: L1 PASS on `gen72_fake` (the expiry step moves 1.569 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request

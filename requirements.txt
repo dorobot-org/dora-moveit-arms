@@ -6,5 +6,5 @@ pyarrow
 pyyaml
 pytest
 robot_descriptions
-dora-moveit @ git+https://github.com/dora-rs/dora-moveit@117192c71b9d1580133bb253bd5e3ed0ee1aea1b#subdirectory=dora_moveit
-dora-mujoco @ git+https://github.com/dora-rs/dora-moveit@117192c71b9d1580133bb253bd5e3ed0ee1aea1b#subdirectory=dora-mujoco
+dora-moveit @ git+https://github.com/dora-rs/dora-moveit@20c51e68f89b29a6400ee54535d83215085813ad#subdirectory=dora_moveit
+dora-mujoco @ git+https://github.com/dora-rs/dora-moveit@20c51e68f89b29a6400ee54535d83215085813ad#subdirectory=dora-mujoco

@@ -74,7 +74,7 @@ def main():
 
         # 3. Move to a Cartesian pose goal (IK solved internally)
         print("\n--- 3. Cartesian pose goal ---", flush=True)
-        pose_goal = [0.15, 0.1, 0.6, 0, 0, 0]  # [x, y, z, roll, pitch, yaw]
+        pose_goal = [0.15, 0.1, 0.6]  # [x, y, z]: position only, the tool keeps its current orientation
         group.set_pose_target(pose_goal)
         moved = group.go(wait=True)
         group.stop()
@@ -91,9 +91,10 @@ def main():
         # 4. Cartesian path (straight lines in the workspace)
         print("\n--- 4. Cartesian path ---", flush=True)
         current_pos, _ = group.get_current_pose()
+        # position only ([x, y, z]): the tool keeps its current orientation along the path
         waypoints = [
-            [current_pos[0], current_pos[1], current_pos[2] - 0.1, 0, 0, 0],        # down 10 cm
-            [current_pos[0], current_pos[1] + 0.1, current_pos[2] - 0.1, 0, 0, 0],  # sideways 10 cm
+            [current_pos[0], current_pos[1], current_pos[2] - 0.1],        # down 10 cm
+            [current_pos[0], current_pos[1] + 0.1, current_pos[2] - 0.1],  # sideways 10 cm
         ]
         trajectory, fraction = group.compute_cartesian_path(waypoints, eef_step=0.01)
         print(f"Cartesian path: {len(trajectory)} waypoints, {fraction * 100:.0f}% achieved", flush=True)
