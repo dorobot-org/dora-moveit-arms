@@ -29,6 +29,11 @@ verified:
     date: 2026-12-05
     levels: "L2 PASS on gen72 (L1 PASS on gen72_fake, six L2 checks PASS, largest reach error 0.0011 rad); regression flows gen72_sim and gen72_fake (4 ok steps each), gen72_moveit_example (6), gen72_grasping (7), gen72_avoidance (3, clearance to the box above 0 along the executed path, also with APP_PROBE=1), gen72_custom_demo PASS; ompl collision checking on; simulation only"
     report: README.md#results
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 20c51e6}
+    package_commit: 11953c6
+    date: 2026-12-06
+    levels: "L2 PASS on gen72 (L1 PASS on gen72_fake, six L2 checks PASS, largest reach error 0.0011 rad); regression flows gen72_sim and gen72_fake (4 ok steps each), gen72_moveit_example (6, pose goal and Cartesian path position only), gen72_grasping (7), gen72_avoidance (3, clearance to the box above 0 along the executed path, also with APP_PROBE=1), gen72_custom_demo PASS; ompl collision checking on; simulation only"
+    report: README.md#results
 provides:
   arms: {gen72: arms/gen72.arm.yaml}
   adapters:

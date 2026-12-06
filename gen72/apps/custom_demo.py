@@ -30,7 +30,7 @@ def main():
     #   group.go([1.57, -0.785, 0.0, -1.57, 0.0, 0.785, 0.0], wait=True)
     #
     #   # Cartesian pose goal (IK solved internally)
-    #   group.set_pose_target([0.15, 0.1, 0.6, 0, 0, 0])
+    #   group.set_pose_target([0.15, 0.1, 0.6])   # [x, y, z]: the tool keeps its orientation
     #   group.go(wait=True)
     #
     #   # Add / remove a collision object

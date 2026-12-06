@@ -29,6 +29,11 @@ verified:
     date: 2026-12-05
     levels: "L2 PASS on ur5e (L1 PASS on ur5e_fake, six L2 checks PASS, largest reach error 0.0048 rad); regression flows ur5e_sim and ur5e_fake (5 ok steps each) and ur5e_moveit_example (6 ok steps, Cartesian path fraction 1.00) PASS; ompl collision checking on; simulation only"
     report: README.md#results
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 20c51e6}
+    package_commit: 11953c6
+    date: 2026-12-06
+    levels: "L2 PASS on ur5e (L1 PASS on ur5e_fake, six L2 checks PASS, largest reach error 0.0046 rad); regression flows ur5e_sim and ur5e_fake (5 ok steps each) and ur5e_moveit_example (6 ok steps, Cartesian path fraction 1.00) PASS; ompl collision checking on; simulation only"
+    report: README.md#results
 provides:
   arms: {ur5e: arms/ur5e.arm.yaml}
   adapters:

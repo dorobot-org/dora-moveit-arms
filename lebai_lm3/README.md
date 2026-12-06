@@ -77,11 +77,11 @@ Regression results (`pytest -m dora tests/test_regress_lebai_lm3.py`; the tests 
 | `lm3_fake` | same | exit 0, 3 `ok` steps, `[named_poses] done: 3/3 within 0.02 rad` |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.256 rad,
+named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.254 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, the offset pose reached; largest error 0.0033 rad (limit 0.02)
+- `L2.reach`: home, safe, the offset pose reached; largest error 0.0029 rad (limit 0.02)
 - `L2.stop`: stop during the motion confirmed in 0.05 s, then moved 0.0000 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True

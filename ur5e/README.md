@@ -102,14 +102,14 @@ Regression (`pytest -m dora tests/test_regress_ur5e.py`; the tests judge the app
 |---|---|---|
 | `ur5e_sim` | `named_poses`: home, safe, zero, up, home | exit 0, 5 `ok` steps, `[named_poses] done: 5/5 within 0.02 rad` |
 | `ur5e_fake` | same | exit 0, 5 `ok` steps, `[named_poses] done: 5/5 within 0.02 rad` |
-| `ur5e_moveit_example` | `moveit_example`: six moves, the Cartesian path among them | exit 0, 6 `ok` steps, `[moveit_example] cartesian: succeeded, fraction 1.00, arrival error 0.0040 rad`, `Example complete!` |
+| `ur5e_moveit_example` | `moveit_example`: six moves, the Cartesian path among them | exit 0, 6 `ok` steps, `[moveit_example] cartesian: succeeded, fraction 1.00, arrival error 0.0044 rad`, `Example complete!` |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit commit
-named in the repository README's "Core version" section: L1 PASS on `ur5e_fake` (the expiry step moves 1.258 rad,
+named in the repository README's "Core version" section: L1 PASS on `ur5e_fake` (the expiry step moves 1.224 rad,
 then the arm is at rest within 0.14 s); `level: L2` with all six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, zero, up, the offset pose reached; largest error 0.0048 rad (limit 0.02)
+- `L2.reach`: home, safe, zero, up, the offset pose reached; largest error 0.0046 rad (limit 0.02)
 - `L2.stop`: stop during the motion confirmed in 0.04 s, then moved 0.0000 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True
