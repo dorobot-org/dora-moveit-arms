@@ -1,0 +1,239 @@
+# Generated from sim/g1_source.urdf by sim/generate.py; do not edit.
+# Base frame: the left shoulder-pitch joint frame before its rotation, not the torso frame.
+# Torso-to-base xyz/rpy and the source hash are recorded in README.md and NOTICE.md.
+format: arm_description
+version: '1.0'
+name: g1
+collision_margin: 0.005
+chains:
+  main:
+    mount:
+      parent: world
+      xyz:
+      - 0.0
+      - 0.0
+      - 0.0
+      rpy:
+      - 0.0
+      - 0.0
+      - 0.0
+    joints:
+    - name: left_shoulder_pitch_joint
+      type: revolute
+      lower: -3.0892
+      upper: 2.6704
+      velocity: 0.5
+      effort: 25.0
+      acceleration: 1.0
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin:
+        xyz:
+        - 0.0
+        - 0.0
+        - 0.0
+        rpy:
+        - 0.0
+        - 0.0
+        - 0.0
+    - name: left_shoulder_roll_joint
+      type: revolute
+      lower: -1.5882
+      upper: 2.2515
+      velocity: 0.5
+      effort: 25.0
+      acceleration: 1.0
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      origin:
+        xyz:
+        - 0.0
+        - 0.038
+        - -0.013831
+        rpy:
+        - -0.27925
+        - 0.0
+        - 0.0
+    - name: left_shoulder_yaw_joint
+      type: revolute
+      lower: -2.618
+      upper: 2.618
+      velocity: 0.5
+      effort: 25.0
+      acceleration: 1.0
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      origin:
+        xyz:
+        - 0.0
+        - 0.00624
+        - -0.1032
+        rpy:
+        - 0.0
+        - 0.0
+        - 0.0
+    - name: left_elbow_joint
+      type: revolute
+      lower: -1.0472
+      upper: 2.0944
+      velocity: 0.5
+      effort: 25.0
+      acceleration: 1.0
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin:
+        xyz:
+        - 0.015783
+        - 0.0
+        - -0.080518
+        rpy:
+        - 0.0
+        - 0.0
+        - 0.0
+    - name: left_wrist_roll_joint
+      type: revolute
+      lower: -1.972222054
+      upper: 1.972222054
+      velocity: 0.5
+      effort: 25.0
+      acceleration: 1.0
+      axis:
+      - 1.0
+      - 0.0
+      - 0.0
+      origin:
+        xyz:
+        - 0.1
+        - 0.00188791
+        - -0.01
+        rpy:
+        - 0.0
+        - 0.0
+        - 0.0
+    - name: left_wrist_pitch_joint
+      type: revolute
+      lower: -1.614429558
+      upper: 1.614429558
+      velocity: 0.5
+      effort: 5.0
+      acceleration: 1.0
+      axis:
+      - 0.0
+      - 1.0
+      - 0.0
+      origin:
+        xyz:
+        - 0.038
+        - 0.0
+        - 0.0
+        rpy:
+        - 0.0
+        - 0.0
+        - 0.0
+    - name: left_wrist_yaw_joint
+      type: revolute
+      lower: -1.614429558
+      upper: 1.614429558
+      velocity: 0.5
+      effort: 5.0
+      acceleration: 1.0
+      axis:
+      - 0.0
+      - 0.0
+      - 1.0
+      origin:
+        xyz:
+        - 0.046
+        - 0.0
+        - 0.0
+        rpy:
+        - 0.0
+        - 0.0
+        - 0.0
+    collision:
+    - link: base
+      shape: sphere
+      size:
+      - 0.035
+    - link: link1
+      shape: sphere
+      size:
+      - 0.035
+    - link: link2
+      shape: sphere
+      size:
+      - 0.03
+    - link: link3
+      shape: sphere
+      size:
+      - 0.03
+    - link: link4
+      shape: sphere
+      size:
+      - 0.025
+    - link: link5
+      shape: sphere
+      size:
+      - 0.022
+    - link: link6
+      shape: sphere
+      size:
+      - 0.018
+    - link: link7
+      shape: sphere
+      size:
+      - 0.022
+    tool:
+      xyz:
+      - 0.0415
+      - 0.003
+      - 0.0
+    named_poses:
+      home:
+      - 0.0
+      - 0.3
+      - 0.0
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      safe:
+      - -0.15
+      - 0.4
+      - -0.1
+      - 1.0
+      - 0.0
+      - 0.0
+      - 0.0
+      forward:
+      - -0.4
+      - 0.25
+      - 0.0
+      - 1.15
+      - 0.0
+      - 0.0
+      - 0.0
+      outward:
+      - -0.25
+      - 0.65
+      - 0.15
+      - 0.9
+      - 0.1
+      - 0.0
+      - 0.0
+      raised:
+      - -0.65
+      - 0.4
+      - -0.15
+      - 1.35
+      - 0.0
+      - 0.1
+      - -0.1

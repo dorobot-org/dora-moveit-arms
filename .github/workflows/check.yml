@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [gen72, lebai_lm3, so101, ur5e]
+        package: [g1, gen72, lebai_lm3, so101, ur5e]
     defaults:
       run:
         working-directory: arms

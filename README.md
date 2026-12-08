@@ -9,6 +9,7 @@ arm and dora-mujoco.
 
 | Directory | Arm | Flows | L2 | Licence of the upstream files |
 |---|---|---|---|---|
+| `g1/` | Unitree G1 29DoF, seven-joint left arm | `g1_fake`, `g1_sim`, `g1_acceptance` | pass | BSD-3-Clause (Unitree model) |
 | `lebai_lm3/` | Lebai LM3, 6 axes | `lm3_fake`, `lm3_sim`, `lebai_lm3_inspection` | pass | Apache-2.0 repository, BSD package declaration (both recorded, see `NOTICE.md`) |
 | `ur5e/` | Universal Robots UR5e, 6 axes, Robotiq 2F-85 in the model | `ur5e_fake`, `ur5e_sim`, `ur5e_moveit_example` | pass | BSD-3-Clause and BSD-2-Clause (MuJoCo Menagerie) |
 | `so101/` | SO-101, 5 axes | `so101_fake`, `so101_sim` | pass | Apache-2.0 (SO-ARM100 repository) |
