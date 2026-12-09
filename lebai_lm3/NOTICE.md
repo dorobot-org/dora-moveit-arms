@@ -54,6 +54,8 @@ Not in the URDF, or different from it:
   `arms/lm3.arm.yaml` and the starting pose were not traced to a public source. They came with the earlier
   integration of this arm that the package was made from, and that integration is not public. No claim is made
   that they are original work of this repository or that they are not; this is for the owner's licence decision.
+- The named pose `up` (`[0, -1.5708, 0, -1.5708, 0, 0]`, the arm straight up) was added by this repository on
+  2026-12-09; it is the upright pose the UR5e package names `up`, not a number from the URDF or the earlier integration.
 - The URDF itself was read as a source of numbers; neither file is a byte copy of it. How the earlier integration
   produced `sim/lm3.xml` from the URDF (by hand or by a converter) is not known.
 

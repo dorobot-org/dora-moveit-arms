@@ -12,7 +12,7 @@ PKG = REPO / "lebai_lm3"
 # Time limits (--stop-after): 2x the measured run time, rounded up to 10 s. The dataflow keeps running after the app
 # has finished (timers), so the run lasts the full limit; "measured" is render start to the app's completion line.
 INSPECTION_S = 20   # measured 6.7 s (render + startup + 4 moves) -> 13.5 s -> 20 s
-NAMED_POSES_S = 10  # measured 3.7 s on lm3_sim, 3.5 s on lm3_fake -> 7.4 s -> 10 s
+NAMED_POSES_S = 20  # measured 8.5 s on lm3_sim, 8.1 s on lm3_fake (4 moves; home <-> up 2.7 s each) -> 17 s -> 20 s
 
 
 @pytest.mark.dora
@@ -36,5 +36,6 @@ def test_named_poses_sim_and_fake(flow, tmp_path):
     run = run_flow(PKG, flow, tmp_path, NAMED_POSES_S)
     assert run.exit_code == 0, run.log
     assert run.failed("named_poses") == [], run.app_log
-    assert run.ok_steps("named_poses") == 3, run.app_log
-    assert "[named_poses] done: 3/3" in run.app_log, run.log   # steps: home, safe, then home again
+    assert run.ok_steps("named_poses") == 4, run.app_log
+    # steps: home, safe, up (the description's three named poses; safe equals home), then home again
+    assert "[named_poses] done: 4/4" in run.app_log, run.log
