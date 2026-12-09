@@ -46,7 +46,7 @@ verified:
     report: README.md#results
   - core: {repo: https://github.com/dora-rs/dora-moveit, commit: 442ff01}
     package_commit: ed28a27
-    date: 2026-12-09
+    date: 2026-12-08
     levels: "L2 PASS on so101 (L1 PASS on so101_fake incl. A9.source_stamps (contract 1.2 stamps) PASS, six L2 checks PASS, largest reach error 0.0000 rad); regression flows so101_sim and so101_fake (5 ok steps each) PASS; dora-moveit-check arm-exec on so101_fake, synthetic TTLs: 14 PASS, 1 SKIP (no gripper); simulation only"
     report: README.md#results
 provides:

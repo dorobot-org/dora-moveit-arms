@@ -17,7 +17,9 @@ prints `[named_poses] step <n> <pose>: ok, error <e> rad` for each. A move that 
 `[named_poses] done: <n>/<n> within <tol> rad`. `home` and `safe` are the same pose in the description; `up` (the arm
 straight up, `[0, -1.5708, 0, -1.5708, 0, 0]`, the upright pose the UR5e package also names) is a pose away from them:
 the arm-exec conformance suite's plan-only and move steps go to the named pose farthest from where the arm is, and with
-only `home` and `safe` there was nothing to plan.
+only `home` and `safe` there was nothing to plan. `up` is a singular pose (the elbow straight, joints 4 and 6
+aligned): it is a joint-space target, and a Cartesian or relative move from it can be refused (`ik_no_solution`,
+`joint_jump`); go `home` first.
 
 `apps/inspection.py` goes to three inspection viewpoints (inverse kinematics, then a planned move) and back to home, four
 moves, printing `[inspection] step <n> <label>: ok` after each and `[inspection] Inspection complete. Returned home.`
