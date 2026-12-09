@@ -80,14 +80,20 @@ Regression results (`pytest -m dora tests/test_regress_lebai_lm3.py`; the tests 
 | `lm3_fake` | same | exit 0, 4 `ok` steps, `[named_poses] done: 4/4 within 0.02 rad` |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit
-commit named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.256 rad,
-then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1942 `arm_joint_state` and 191
+commit named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.258 rad,
+then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1943 `arm_joint_state` and 191
 `arm_status` in 8 scenarios, all stamped, `seq` +1, stamps never backwards, one source instance); `level: L2` with all
 six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, the offset pose reached; largest error 0.0030 rad (limit 0.02)
-- `L2.stop`: stop during the motion confirmed in 0.05 s, then moved 0.0000 rad
+- `L2.reach`: home, safe, up, the offset pose reached; largest error 0.0033 rad (limit 0.02)
+- `L2.stop`: stop during the motion confirmed in 0.04 s, then moved 0.0000 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True
 - `L2.shutdown`: the dataflow exited on SIGINT, exit 0, no traceback
+
+`dora-moveit-check arm-exec --health-ttl-ns 1000000000 --lease-ttl-ns 2000000000` (arm-exec/2 through
+`builtin:arm_command` on `lm3_fake`, synthetic TTLs), on the same core: 14 PASS, 1 SKIP (`arm_exec.gripper`: the adapter
+declares no gripper); `plan_only` and `move_measured` go to `up` (with only `home` and `safe`, the same pose, there was
+nothing to plan: `plan_only` FAILed before `up` was named), and `settle_after_success` gets positive evidence after the
+retire's settle stop, with no revoke.
