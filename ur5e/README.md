@@ -106,7 +106,7 @@ Regression (`pytest -m dora tests/test_regress_ur5e.py`; the tests judge the app
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit
 commit named in the repository README's "Core version" section: L1 PASS on `ur5e_fake` (the expiry step moves 1.256 rad,
-then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1821 `arm_joint_state` and 179
+then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1819 `arm_joint_state` and 179
 `arm_status` in 8 scenarios, all stamped, `seq` +1, stamps never backwards, one source instance); `level: L2` with all
 six L2 checks PASS:
 

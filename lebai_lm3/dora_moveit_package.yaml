@@ -38,6 +38,11 @@ verified:
     date: 2026-12-07
     levels: "L2 PASS on lm3 (L1 PASS on lm3_fake incl. A9.source_stamps (contract 1.2 stamps) PASS, six L2 checks PASS, largest reach error 0.0033 rad); regression flows lebai_lm3_inspection (4 ok steps), lm3_sim and lm3_fake (3 ok steps each) PASS; ompl collision checking on; simulation only"
     report: README.md#results
+  - core: {repo: https://github.com/dora-rs/dora-moveit, commit: bb1b6e5}
+    package_commit: f185394
+    date: 2026-12-08
+    levels: "L2 PASS on lm3 (L1 PASS on lm3_fake incl. A9.source_stamps (contract 1.2 stamps) PASS, six L2 checks PASS, largest reach error 0.0030 rad); regression flows lebai_lm3_inspection (4 ok steps), lm3_sim and lm3_fake (3 ok steps each) PASS; ompl collision checking on; simulation only"
+    report: README.md#results
 provides:
   arms: {lm3: arms/lm3.arm.yaml}
   adapters:

@@ -72,7 +72,7 @@ uses 3.
 ## Core version
 
 `requirements.txt` installs dora-moveit and dora-mujoco from
-[dora-rs/dora-moveit](https://github.com/dora-rs/dora-moveit) at commit `aaa8af1042008908ca342a4d3daf069e1e9f50fd`;
+[dora-rs/dora-moveit](https://github.com/dora-rs/dora-moveit) at commit `bb1b6e504a168488babf3407c747925a6766ef9c`;
 the tests and the CI workflow use exactly that.
 
 The fixes these packages need (the Cartesian-trajectory render fix, the MuJoCo hold after a stop, the capped targets
