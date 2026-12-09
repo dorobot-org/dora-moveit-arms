@@ -167,13 +167,13 @@ Regression (`pytest -m dora tests/test_regress_gen72.py`; the tests judge the ap
 | `gen72_custom_demo` | `custom_demo`: connects and exits | exit 0, no traceback |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit
-commit named in the repository README's "Core version" section: L1 PASS on `gen72_fake` (the expiry step moves 1.568
-rad, then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1790 `arm_joint_state` and 176
+commit named in the repository README's "Core version" section: L1 PASS on `gen72_fake` (the expiry step moves 1.569
+rad, then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1791 `arm_joint_state` and 177
 `arm_status` in 8 scenarios, all stamped, `seq` +1, stamps never backwards, one source instance); `level: L2` with all
 six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, zero, the offset pose reached; largest error 0.0010 rad (limit 0.02)
+- `L2.reach`: home, safe, zero, the offset pose reached; largest error 0.0013 rad (limit 0.02)
 - `L2.stop`: stop during the motion confirmed in 0.04 s, then moved 0.0001 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True

@@ -140,8 +140,8 @@ Regression (`pytest -m dora tests/test_regress_so101.py`; the tests judge the ap
 | `so101_fake` | same | exit 0, 5 `ok` steps, `[named_poses] done: 5/5 within 0.02 rad` |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit
-commit named in the repository README's "Core version" section: L1 PASS on `so101_fake` (the expiry step moves 1.199
-rad, then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1776 `arm_joint_state` and 175
+commit named in the repository README's "Core version" section: L1 PASS on `so101_fake` (the expiry step moves 1.200
+rad, then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1778 `arm_joint_state` and 176
 `arm_status` in 8 scenarios, all stamped, `seq` +1, stamps never backwards, one source instance); `level: L2` with all
 six L2 checks PASS:
 
