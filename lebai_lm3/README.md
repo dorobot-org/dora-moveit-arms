@@ -6,15 +6,20 @@ Arm package for the Lebai LM3, a six-axis arm, in MuJoCo simulation, in the form
 
 | What | Where |
 |---|---|
-| Arm description (joints, limits, named poses `home`, `safe`) | `arms/lm3.arm.yaml` |
+| Arm description (joints, limits, named poses `home`, `safe`, `up`) | `arms/lm3.arm.yaml` |
 | MuJoCo model, meshes, joint-name map | `sim/lm3.xml`, `sim/meshes/`, `sim/lm3.sim_joints.yaml` |
 | Apps | `apps/print_state.py`, `apps/named_poses.py`, `apps/inspection.py` |
 | Flows | `lm3_fake`, `lm3_sim` (adapter + `named_poses`), `lebai_lm3_inspection` (`lm3_sim` + `inspection`, OMPL planner) |
 
-`apps/named_poses.py` goes to every named pose of the description in order (`home`, `safe`), then back to `home`, and
+`apps/named_poses.py` goes to every named pose of the description in order (`home`, `safe`, `up`), then back to `home`, and
 prints `[named_poses] step <n> <pose>: ok, error <e> rad` for each. A move that fails, or ends farther than
 `APP_ARRIVAL_TOLERANCE` (default: the contract's arrival tolerance, 0.02 rad) from the pose, prints `FAILED` and exits with status 1; the last line is
-`[named_poses] done: <n>/<n> within <tol> rad`. `home` and `safe` are the same pose in the description.
+`[named_poses] done: <n>/<n> within <tol> rad`. `home` and `safe` are the same pose in the description; `up` (the arm
+straight up, `[0, -1.5708, 0, -1.5708, 0, 0]`, the upright pose the UR5e package also names) is a pose away from them:
+the arm-exec conformance suite's plan-only and move steps go to the named pose farthest from where the arm is, and with
+only `home` and `safe` there was nothing to plan. `up` is a singular pose (the elbow straight, joints 4 and 6
+aligned): it is a joint-space target, and a Cartesian or relative move from it can be refused (`ik_no_solution`,
+`joint_jump`); go `home` first.
 
 `apps/inspection.py` goes to three inspection viewpoints (inverse kinematics, then a planned move) and back to home, four
 moves, printing `[inspection] step <n> <label>: ok` after each and `[inspection] Inspection complete. Returned home.`
@@ -73,18 +78,24 @@ Regression results (`pytest -m dora tests/test_regress_lebai_lm3.py`; the tests 
 | Flow | Baseline | This run |
 |---|---|---|
 | `lebai_lm3_inspection` | 4 trajectories (3 viewpoints and home) | exit 0, 4 `ok` steps, 0 `FAILED`, `Inspection complete. Returned home.`, no `not_arrived`, no traceback |
-| `lm3_sim` | `named_poses`: home, safe, home | exit 0, 3 `ok` steps, `[named_poses] done: 3/3 within 0.02 rad` |
-| `lm3_fake` | same | exit 0, 3 `ok` steps, `[named_poses] done: 3/3 within 0.02 rad` |
+| `lm3_sim` | `named_poses`: home, safe, up, home | exit 0, 4 `ok` steps, `[named_poses] done: 4/4 within 0.02 rad` |
+| `lm3_fake` | same | exit 0, 4 `ok` steps, `[named_poses] done: 4/4 within 0.02 rad` |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit
-commit named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.256 rad,
-then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1942 `arm_joint_state` and 191
+commit named in the repository README's "Core version" section: L1 PASS on `lm3_fake` (the expiry step moves 1.258 rad,
+then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1943 `arm_joint_state` and 191
 `arm_status` in 8 scenarios, all stamped, `seq` +1, stamps never backwards, one source instance); `level: L2` with all
 six L2 checks PASS:
 
 - `L2.boot_still`: moved 0.0000 rad in 3 s with no request
-- `L2.reach`: home, safe, the offset pose reached; largest error 0.0030 rad (limit 0.02)
-- `L2.stop`: stop during the motion confirmed in 0.05 s, then moved 0.0000 rad
+- `L2.reach`: home, safe, up, the offset pose reached; largest error 0.0033 rad (limit 0.02)
+- `L2.stop`: stop during the motion confirmed in 0.04 s, then moved 0.0000 rad
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True
 - `L2.shutdown`: the dataflow exited on SIGINT, exit 0, no traceback
+
+`dora-moveit-check arm-exec --health-ttl-ns 1000000000 --lease-ttl-ns 2000000000` (arm-exec/2 through
+`builtin:arm_command` on `lm3_fake`, synthetic TTLs), on the same core: 14 PASS, 1 SKIP (`arm_exec.gripper`: the adapter
+declares no gripper); `plan_only` and `move_measured` go to `up` (with only `home` and `safe`, the same pose, there was
+nothing to plan: `plan_only` FAILed before `up` was named), and `settle_after_success` gets positive evidence after the
+retire's settle stop, with no revoke.

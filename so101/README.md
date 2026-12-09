@@ -140,8 +140,8 @@ Regression (`pytest -m dora tests/test_regress_so101.py`; the tests judge the ap
 | `so101_fake` | same | exit 0, 5 `ok` steps, `[named_poses] done: 5/5 within 0.02 rad` |
 
 Conformance, `dora-moveit-check check --level 2` with contract defaults and no `--set`, headless, on the dora-moveit
-commit named in the repository README's "Core version" section: L1 PASS on `so101_fake` (the expiry step moves 1.200
-rad, then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1778 `arm_joint_state` and 176
+commit named in the repository README's "Core version" section: L1 PASS on `so101_fake` (the expiry step moves 1.198
+rad, then the arm is at rest within 0.14 s; `A9.source_stamps` (contract 1.2) PASS: 1780 `arm_joint_state` and 176
 `arm_status` in 8 scenarios, all stamped, `seq` +1, stamps never backwards, one source instance); `level: L2` with all
 six L2 checks PASS:
 
@@ -151,3 +151,8 @@ six L2 checks PASS:
 - `L2.estop`: `go()` refused while latched; moved 0.0000 rad (limit 0.0040)
 - `L2.release`: `release()` and the `go()` after it both returned True
 - `L2.shutdown`: the dataflow exited on SIGINT, exit 0, no traceback
+
+`dora-moveit-check arm-exec --health-ttl-ns 1000000000 --lease-ttl-ns 2000000000` (arm-exec/2 through
+`builtin:arm_command` on `so101_fake`, synthetic TTLs), on the same core: 14 PASS, 1 SKIP (`arm_exec.gripper`: the
+adapter declares no gripper); `plan_only` and `move_measured` go to `zero`, and `settle_after_success` gets positive
+evidence after the retire's settle stop, with no revoke.
