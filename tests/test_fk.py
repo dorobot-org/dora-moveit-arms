@@ -28,6 +28,7 @@ class FkCase:
 
 
 FK_CASES: dict[str, FkCase] = {
+    "g1": FkCase("g1", "g1_sim", "g1_tcp", {}),
     "lebai_lm3": FkCase("lm3", "lm3_sim", None, {}),
     "ur5e": FkCase("ur5e", "ur5e_sim", "ee_site", {}),
     "so101": FkCase("so101", "so101_sim", "pinch", {}),
